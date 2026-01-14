@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white text-premium-dark font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-2 bg-premium-purple text-white rounded hover:bg-premium-purple-dark transition-colors duration-300;
+  }
+
+  .btn-outline {
+    @apply px-6 py-2 border border-premium-purple text-premium-purple rounded hover:bg-premium-purple hover:text-white transition-colors duration-300;
+  }
+}

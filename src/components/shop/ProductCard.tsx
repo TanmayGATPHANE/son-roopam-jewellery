@@ -1,0 +1,61 @@
+import { motion } from 'framer-motion';
+import { ShoppingBag, Eye } from 'lucide-react';
+import { useCart } from '../../context/CartContext';
+import type { Product } from '../../data/mockData';
+
+export const ProductCard = ({ product }: { product: Product }) => {
+    const { addToCart } = useCart();
+
+    return (
+        <motion.div
+            whileHover={{ y: -8 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="group relative cursor-pointer"
+        >
+            <div className="relative aspect-[3/4] overflow-hidden bg-gray-100 border border-transparent group-hover:border-premium-gold/30 transition-all duration-500">
+                <motion.img
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                />
+
+                {/* Overlay Actions */}
+                <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-3">
+                    <button
+                        onClick={(e) => {
+                            e.preventDefault();
+                            addToCart(product);
+                        }}
+                        className="w-10 h-10 bg-white text-premium-dark rounded-full flex items-center justify-center transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 hover:bg-premium-gold hover:text-white shadow-lg"
+                        title="Add to Cart"
+                    >
+                        <ShoppingBag size={18} strokeWidth={1.5} />
+                    </button>
+                    <button
+                        className="w-10 h-10 bg-white text-premium-dark rounded-full flex items-center justify-center transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 delay-75 hover:bg-premium-gold hover:text-white shadow-lg"
+                        title="Quick View"
+                    >
+                        <Eye size={18} strokeWidth={1.5} />
+                    </button>
+                </div>
+
+                {/* New Label */}
+                {Math.random() > 0.7 && (
+                    <span className="absolute top-3 left-3 bg-white/95 text-[10px] uppercase tracking-[0.2em] font-medium px-3 py-1 shadow-sm text-premium-dark">
+                        New
+                    </span>
+                )}
+            </div>
+
+            <div className="mt-5 text-center px-2">
+                <h3 className="text-base font-serif mb-1 group-hover:text-premium-purple transition-colors duration-300 tracking-wide">{product.name}</h3>
+                <p className="text-[10px] text-gray-400 uppercase tracking-[0.2em] mb-2">{product.category.replace(/-/g, ' ')}</p>
+                <div className="flex items-center justify-center space-x-2">
+                    <span className="text-premium-dark font-medium">₹{product.price.toLocaleString()}</span>
+                </div>
+            </div>
+        </motion.div>
+    );
+};
