@@ -5,6 +5,7 @@ export interface Product {
   image: string;
   category: string;
   description: string;
+  images?: string[];
 }
 
 export const CATEGORIES = [

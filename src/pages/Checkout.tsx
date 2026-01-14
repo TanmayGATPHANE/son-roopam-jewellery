@@ -64,32 +64,37 @@ export const Checkout: React.FC = () => {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
                                         <label className="text-sm font-medium text-gray-700">First Name</label>
-                                        <input type="text" required placeholder="John" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
+                                        <input type="text" required placeholder="Enter name" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
                                     </div>
                                     <div className="space-y-2">
                                         <label className="text-sm font-medium text-gray-700">Last Name</label>
-                                        <input type="text" required placeholder="Doe" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
+                                        <input type="text" required placeholder="Enter surname" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
                                     </div>
+                                </div>
+
+                                <div className="space-y-2">
+                                    <label className="text-sm font-medium text-gray-700">Phone Number</label>
+                                    <input type="tel" required placeholder="+91 98765 43210" pattern="[0-9]{10}" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
                                 </div>
 
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-gray-700">Email Address</label>
-                                    <input type="email" required placeholder="john@example.com" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
+                                    <input type="email" required placeholder="you@example.com" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
                                 </div>
 
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-gray-700">Address</label>
-                                    <input type="text" required placeholder="123 Main St, Apt 4B" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
+                                    <input type="text" required placeholder="Flat No, Building, Street Area" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
                                         <label className="text-sm font-medium text-gray-700">City</label>
-                                        <input type="text" required placeholder="New York" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
+                                        <input type="text" required placeholder="Mumbai" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-sm font-medium text-gray-700">Zip Code</label>
-                                        <input type="text" required placeholder="10001" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
+                                        <label className="text-sm font-medium text-gray-700">PIN Code</label>
+                                        <input type="text" required placeholder="400001" className="w-full px-4 py-3 border border-gray-200 rounded focus:outline-none focus:border-premium-dark transition-colors" />
                                     </div>
                                 </div>
 

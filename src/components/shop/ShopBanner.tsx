@@ -31,7 +31,8 @@ export const ShopBanner: React.FC<ShopBannerProps> = ({
                     alt={title}
                     className="w-full h-full object-cover transition-transform duration-1000 transform hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-premium-dark/40 via-premium-dark/20 to-premium-dark/60" />
+                <div className="absolute inset-0 bg-black/60" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
             </div>
 
             {/* Content */}
@@ -42,13 +43,13 @@ export const ShopBanner: React.FC<ShopBannerProps> = ({
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
                 >
-                    <h2 className="text-sm md:text-base font-medium tracking-[0.3em] uppercase text-premium-gold mb-4">
+                    <h2 className="text-xs md:text-sm font-semibold tracking-[0.4em] uppercase text-white/90 mb-4 drop-shadow-md">
                         {subtitle}
                     </h2>
-                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-white mb-6">
+                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-white mb-8 drop-shadow-lg">
                         {title}
                     </h1>
-                    <div className={`w-24 h-1 bg-premium-gold ${align === 'center' ? 'mx-auto' : ''}`} />
+                    <div className={`w-24 h-1 bg-premium-gold ${align === 'center' ? 'mx-auto' : ''} shadow-lg`} />
                 </motion.div>
             </div>
         </div>
