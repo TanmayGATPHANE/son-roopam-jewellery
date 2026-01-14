@@ -23,7 +23,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
                     alt={product.name}
                     onError={(e) => {
                         const target = e.target as HTMLImageElement;
-                        target.src = "https://placehold.co/600x800/f3f4f6/3d2660?text=Son+Roopam";
+                        target.src = "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=600";
                     }}
                     className="w-full h-full object-cover"
                 />
