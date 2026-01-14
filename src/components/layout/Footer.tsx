@@ -54,11 +54,11 @@ export const Footer: React.FC = () => {
                         <ul className="space-y-6 text-sm text-gray-400">
                             <li className="flex items-start space-x-3">
                                 <MapPin size={18} className="text-premium-gold flex-shrink-0 mt-1" />
-                                <span>Paltan Bazar, Dehradun,<br />Uttarakhand 248001</span>
+                                <span>Shop No 5, Vardha Building, behind Gupta Sandwich, Jambli Naka,Thane West, Thane,<br />Maharashtra 400602</span>
                             </li>
                             <li className="flex items-center space-x-3">
                                 <Phone size={18} className="text-premium-gold flex-shrink-0" />
-                                <span>+91 98765 43210</span>
+                                <span>+91 077770 16187</span>
                             </li>
                             <li className="flex items-center space-x-3">
                                 <Mail size={18} className="text-premium-gold flex-shrink-0" />

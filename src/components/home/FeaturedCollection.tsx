@@ -1,32 +1,33 @@
 
 import { motion } from 'framer-motion';
 import { ShoppingBag, Eye } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useCart } from '../../context/CartContext';
 
 const PRODUCTS = [
     {
-        id: 1,
+        id: '1',
         name: "Royal Polki Necklace",
         price: 12500,
         image: "https://images.unsplash.com/photo-1599643478518-17488fbbcd75?auto=format&fit=crop&q=80&w=800",
         category: "Gold"
     },
     {
-        id: 2,
+        id: '2',
         name: "Diamond Solitaire Ring",
         price: 45000,
         image: "https://images.unsplash.com/photo-1605100804763-eb2fc76dce10?auto=format&fit=crop&q=80&w=800",
         category: "Diamond"
     },
     {
-        id: 3,
+        id: '3',
         name: "Antique Temple Jhumka",
         price: 8900,
         image: "https://images.unsplash.com/photo-1617038220319-88af15999540?auto=format&fit=crop&q=80&w=800",
         category: "Antique"
     },
     {
-        id: 4,
+        id: '4',
         name: "Pearl Choker Set",
         price: 5500,
         image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800",
@@ -35,6 +36,9 @@ const PRODUCTS = [
 ];
 
 export const FeaturedCollection = () => {
+    const { addToCart } = useCart();
+    const navigate = useNavigate();
+
     return (
         <section className="py-16 md:py-24 bg-white">
             <div className="container mx-auto px-4">
@@ -68,10 +72,18 @@ export const FeaturedCollection = () => {
 
                                 {/* Overlay Actions */}
                                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
-                                    <button className="p-3 bg-white text-premium-dark rounded-full hover:bg-premium-purple hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300 delay-75 shadow-lg">
+                                    <button
+                                        onClick={() => addToCart(product as any)}
+                                        className="p-3 bg-white text-premium-dark rounded-full hover:bg-premium-purple hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300 delay-75 shadow-lg"
+                                        title="Add to Cart"
+                                    >
                                         <ShoppingBag size={18} />
                                     </button>
-                                    <button className="p-3 bg-white text-premium-dark rounded-full hover:bg-premium-purple hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300 delay-100 shadow-lg">
+                                    <button
+                                        onClick={() => navigate(`/product/${product.id}`)}
+                                        className="p-3 bg-white text-premium-dark rounded-full hover:bg-premium-purple hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300 delay-100 shadow-lg"
+                                        title="View Details"
+                                    >
                                         <Eye size={18} />
                                     </button>
                                 </div>
@@ -87,7 +99,10 @@ export const FeaturedCollection = () => {
                             {/* Info */}
                             <div className="text-center">
                                 <span className="text-xs text-gray-400 uppercase tracking-widest block mb-2">{product.category}</span>
-                                <h3 className="font-serif text-lg text-premium-dark mb-2 group-hover:text-premium-purple transition-colors cursor-pointer">
+                                <h3
+                                    onClick={() => navigate(`/product/${product.id}`)}
+                                    className="font-serif text-lg text-premium-dark mb-2 group-hover:text-premium-purple transition-colors cursor-pointer"
+                                >
                                     {product.name}
                                 </h3>
                                 <p className="text-premium-gold font-medium">₹{product.price.toLocaleString()}</p>

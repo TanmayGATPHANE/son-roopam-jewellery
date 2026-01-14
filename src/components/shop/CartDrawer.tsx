@@ -56,7 +56,15 @@ export const CartDrawer: React.FC = () => {
                                     {cartItems.map(item => (
                                         <li key={item.id} className="flex space-x-4">
                                             <div className="w-20 h-20 bg-gray-50 rounded overflow-hidden flex-shrink-0">
-                                                <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                                                <img
+                                                    src={item.image}
+                                                    alt={item.name}
+                                                    onError={(e) => {
+                                                        const target = e.target as HTMLImageElement;
+                                                        target.src = "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=600";
+                                                    }}
+                                                    className="w-full h-full object-cover"
+                                                />
                                             </div>
                                             <div className="flex-1 flex flex-col justify-between">
                                                 <div>
