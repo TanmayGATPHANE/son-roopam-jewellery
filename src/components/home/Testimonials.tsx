@@ -25,7 +25,7 @@ const REVIEWS = [
 
 export const Testimonials = () => {
     return (
-        <section className="py-24 bg-premium-dark text-white relative overflow-hidden">
+        <section className="py-16 md:py-24 bg-premium-dark text-white relative overflow-hidden">
             {/* Background Texture */}
             <div className="absolute inset-0 opacity-10 pointer-events-none">
                 <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -37,13 +37,13 @@ export const Testimonials = () => {
             </div>
 
             <div className="container mx-auto px-4 relative z-10">
-                <div className="flex flex-col items-center text-center mb-16">
+                <div className="flex flex-col items-center text-center mb-12 md:mb-16">
                     <Quote className="text-premium-gold mb-6 opacity-80" size={48} />
-                    <h2 className="text-4xl md:text-5xl font-serif mb-6">Voice of Elegance</h2>
+                    <h2 className="text-3xl md:text-5xl font-serif mb-6">Voice of Elegance</h2>
                     <div className="w-24 h-[1px] bg-premium-gold/30" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 max-w-6xl mx-auto">
                     {REVIEWS.map((review, index) => (
                         <motion.div
                             key={review.id}

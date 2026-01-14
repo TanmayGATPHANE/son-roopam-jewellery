@@ -26,6 +26,7 @@ export const Shop: React.FC = () => {
 
     // State
     const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam || 'all');
+    const [isFilterOpen, setIsFilterOpen] = useState(false);
 
     useEffect(() => {
         if (categoryParam) {
@@ -63,12 +64,11 @@ export const Shop: React.FC = () => {
             <div className="relative min-h-screen">
                 <BackgroundPattern />
 
-                {/* Professional Tab Filter Bar */}
-                <div className="sticky top-20 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 mb-12 shadow-sm">
+                {/* Professional Tab Filter Bar (Desktop) */}
+                <div className="sticky top-20 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 mb-12 shadow-sm hidden md:block">
                     <div className="container mx-auto px-4">
                         <div className="flex flex-col md:flex-row items-center justify-center py-4">
-                            {/* Desktop: Centered Tabs, Mobile: Scrollable */}
-                            <div className="w-full flex md:justify-center overflow-x-auto md:overflow-visible pb-2 md:pb-0 gap-8 hide-scrollbar">
+                            <div className="w-full flex justify-center gap-8">
                                 <CategoryTab
                                     label="All Collection"
                                     isActive={selectedCategory === 'all'}
@@ -114,7 +114,7 @@ export const Shop: React.FC = () => {
                                         },
                                         exit: { opacity: 0 }
                                     }}
-                                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+                                    className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8"
                                 >
                                     {filteredProducts.map((product, index) => {
                                         // Hero product logic: First item spans 2 cols if on large screen and index is 0
@@ -172,6 +172,60 @@ export const Shop: React.FC = () => {
                     </div>
                 </div>
             </div>
+
+            {/* Mobile Filter Button */}
+            <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 md:hidden">
+                <button
+                    onClick={() => setIsFilterOpen(true)}
+                    className="flex items-center space-x-2 bg-premium-dark text-white px-6 py-3 rounded-full shadow-2xl border border-premium-gold/30 hover:bg-premium-purple transition-colors"
+                >
+                    <span className="uppercase tracking-widest text-xs font-bold">Filters</span>
+                </button>
+            </div>
+
+            {/* Mobile Filter Modal */}
+            <AnimatePresence>
+                {isFilterOpen && (
+                    <>
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsFilterOpen(false)}
+                            className="fixed inset-0 bg-black/60 z-[60] backdrop-blur-sm md:hidden"
+                        />
+                        <motion.div
+                            initial={{ y: '100%' }}
+                            animate={{ y: 0 }}
+                            exit={{ y: '100%' }}
+                            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                            className="fixed bottom-0 left-0 right-0 bg-white z-[70] rounded-t-3xl p-6 md:hidden max-h-[80vh] overflow-y-auto"
+                        >
+                            <div className="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-8" />
+                            <h3 className="text-xl font-serif text-premium-dark mb-6 text-center">Select Collection</h3>
+                            <div className="space-y-2">
+                                <button
+                                    onClick={() => { handleCategoryChange('all'); setIsFilterOpen(false); }}
+                                    className={`w-full py-4 px-4 rounded-xl text-left flex items-center justify-between transition-colors ${selectedCategory === 'all' ? 'bg-premium-cream border border-premium-gold/30' : 'hover:bg-gray-50'}`}
+                                >
+                                    <span className={`text-sm tracking-widest uppercase font-medium ${selectedCategory === 'all' ? 'text-premium-dark' : 'text-gray-500'}`}>All Collection</span>
+                                    {selectedCategory === 'all' && <div className="w-2 h-2 rounded-full bg-premium-gold" />}
+                                </button>
+                                {CATEGORIES.map(cat => (
+                                    <button
+                                        key={cat.id}
+                                        onClick={() => { handleCategoryChange(cat.id); setIsFilterOpen(false); }}
+                                        className={`w-full py-4 px-4 rounded-xl text-left flex items-center justify-between transition-colors ${selectedCategory === cat.id ? 'bg-premium-cream border border-premium-gold/30' : 'hover:bg-gray-50'}`}
+                                    >
+                                        <span className={`text-sm tracking-widest uppercase font-medium ${selectedCategory === cat.id ? 'text-premium-dark' : 'text-gray-500'}`}>{cat.name}</span>
+                                        {selectedCategory === cat.id && <div className="w-2 h-2 rounded-full bg-premium-gold" />}
+                                    </button>
+                                ))}
+                            </div>
+                        </motion.div>
+                    </>
+                )}
+            </AnimatePresence>
 
         </div>
     );

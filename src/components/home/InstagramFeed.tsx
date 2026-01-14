@@ -12,11 +12,11 @@ const IMAGES = [
 
 export const InstagramFeed = () => {
     return (
-        <section className="py-24 bg-white">
+        <section className="py-16 md:py-24 bg-white">
             <div className="container mx-auto px-4">
-                <div className="flex flex-col items-center text-center mb-16">
+                <div className="flex flex-col items-center text-center mb-12 md:mb-16">
                     <span className="text-gray-400 uppercase tracking-widest text-xs font-medium mb-3">@SonRoopamJewellery</span>
-                    <h2 className="text-4xl md:text-5xl font-serif text-premium-dark mb-8">Follow Our Aesthetics</h2>
+                    <h2 className="text-3xl md:text-5xl font-serif text-premium-dark mb-8">Follow Our Aesthetics</h2>
                     <a
                         href="#"
                         className="flex items-center space-x-2 text-premium-purple hover:text-premium-dark transition-colors"

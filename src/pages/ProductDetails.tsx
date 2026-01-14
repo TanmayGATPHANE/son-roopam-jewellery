@@ -70,6 +70,10 @@ export const ProductDetails = () => {
                                 transition={{ duration: 0.5 }}
                                 src={galleryImages[activeImageIndex]}
                                 alt={product.name}
+                                onError={(e) => {
+                                    const target = e.target as HTMLImageElement;
+                                    target.src = "https://placehold.co/600x800/f3f4f6/3d2660?text=Son+Roopam";
+                                }}
                                 className="w-full h-full object-cover"
                             />
 
@@ -106,7 +110,15 @@ export const ProductDetails = () => {
                                         ${activeImageIndex === idx ? 'border-premium-gold' : 'border-transparent hover:border-gray-200'}
                                     `}
                                 >
-                                    <img src={img} alt={`View ${idx + 1}`} className="w-full h-full object-cover" />
+                                    <img
+                                        src={img}
+                                        alt={`View ${idx + 1}`}
+                                        onError={(e) => {
+                                            const target = e.target as HTMLImageElement;
+                                            target.src = "https://placehold.co/600x800/f3f4f6/3d2660?text=Son+Roopam";
+                                        }}
+                                        className="w-full h-full object-cover"
+                                    />
                                 </button>
                             ))}
                         </div>

@@ -4,9 +4,9 @@ import { Facebook, Instagram, Phone, Mail, MapPin } from 'lucide-react';
 
 export const Footer: React.FC = () => {
     return (
-        <footer className="bg-premium-dark text-white pt-20 pb-10 border-t border-premium-gold/20">
+        <footer className="bg-premium-dark text-white pt-12 md:pt-20 pb-8 md:pb-10 border-t border-premium-gold/20">
             <div className="container mx-auto px-4">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 mb-12 md:mb-16">
                     {/* Brand Column */}
                     <div className="space-y-6">
                         <Link to="/" className="block mb-6">

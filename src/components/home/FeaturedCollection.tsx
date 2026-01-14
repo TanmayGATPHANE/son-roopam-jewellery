@@ -36,15 +36,15 @@ const PRODUCTS = [
 
 export const FeaturedCollection = () => {
     return (
-        <section className="py-24 bg-white">
+        <section className="py-16 md:py-24 bg-white">
             <div className="container mx-auto px-4">
-                <div className="flex flex-col items-center text-center mb-16">
+                <div className="flex flex-col items-center text-center mb-12 md:mb-16">
                     <span className="text-premium-gold uppercase tracking-[0.3em] text-xs font-semibold mb-4">New Arrivals</span>
-                    <h2 className="text-4xl md:text-5xl font-serif text-premium-dark mb-6">Trending This Season</h2>
+                    <h2 className="text-3xl md:text-5xl font-serif text-premium-dark mb-6">Trending This Season</h2>
                     <div className="w-24 h-[1px] bg-premium-gold/30" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
                     {PRODUCTS.map((product, index) => (
                         <motion.div
                             key={product.id}
@@ -59,6 +59,10 @@ export const FeaturedCollection = () => {
                                 <img
                                     src={product.image}
                                     alt={product.name}
+                                    onError={(e) => {
+                                        const target = e.target as HTMLImageElement;
+                                        target.src = "https://placehold.co/600x800/f3f4f6/3d2660?text=Son+Roopam";
+                                    }}
                                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                                 />
 

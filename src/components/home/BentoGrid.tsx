@@ -13,15 +13,15 @@ export const BentoGrid = () => {
 
 
     return (
-        <section className="py-24 bg-premium-cream">
+        <section className="py-16 md:py-24 bg-premium-cream">
             <div className="container mx-auto px-4">
-                <div className="flex flex-col items-center text-center mb-16">
+                <div className="flex flex-col items-center text-center mb-12 md:mb-16">
                     <span className="text-premium-gold uppercase tracking-[0.3em] text-xs font-semibold mb-4">Discover</span>
-                    <h2 className="text-4xl md:text-5xl font-serif text-premium-dark mb-6">Curated Collections</h2>
+                    <h2 className="text-3xl md:text-5xl font-serif text-premium-dark mb-6">Curated Collections</h2>
                     <div className="w-24 h-[1px] bg-premium-gold/30" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[300px]">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[250px] md:auto-rows-[300px]">
                     {CATEGORIES.map((category, index) => {
                         // Customizing grid position based on ID for better control is safer than index
                         let className = "relative group overflow-hidden cursor-pointer";

@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 
 export const AboutBrand = () => {
     return (
-        <section className="py-24 bg-white overflow-hidden">
+        <section className="py-16 md:py-24 bg-white overflow-hidden">
             <div className="container mx-auto px-4">
-                <div className="flex flex-col md:flex-row items-center gap-16">
+                <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
                     {/* Image Side */}
                     <div className="w-full md:w-1/2 relative">
                         <div className="aspect-[4/5] overflow-hidden relative z-10">
@@ -28,7 +28,7 @@ export const AboutBrand = () => {
                             transition={{ duration: 0.8 }}
                         >
                             <span className="text-premium-gold uppercase tracking-[0.2em] text-xs font-semibold mb-4 block">Our Legacy</span>
-                            <h2 className="text-4xl md:text-5xl font-serif text-premium-dark mb-8 leading-tight">
+                            <h2 className="text-3xl md:text-5xl font-serif text-premium-dark mb-8 leading-tight">
                                 25+ Years of <br />
                                 <span className="italic text-premium-purple">Excellence</span>
                             </h2>

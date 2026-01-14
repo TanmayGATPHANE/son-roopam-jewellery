@@ -38,7 +38,7 @@ export const Navbar = () => {
                     : 'bg-gradient-to-b from-black/80 to-transparent py-4'
                     }`}
             >
-                <div className="w-full px-6 md:px-12 lg:px-24 flex justify-between items-center h-20">
+                <div className="w-full px-4 md:px-12 lg:px-24 flex justify-between items-center h-20">
                     {/* Left: Logo */}
                     <div className="flex-shrink-0">
                         <Link to="/" className="block">

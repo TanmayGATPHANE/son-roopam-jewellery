@@ -34,7 +34,7 @@ export const Hero = () => {
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4 }}
-                    className="font-serif text-5xl md:text-7xl lg:text-9xl mb-8 tracking-tight leading-none"
+                    className="font-serif text-4xl md:text-7xl lg:text-9xl mb-6 md:mb-8 tracking-tight leading-none"
                 >
                     Timeless <span className="italic text-premium-gold-light font-light">Elegance</span>
                 </motion.h1>

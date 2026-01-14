@@ -46,7 +46,7 @@ export const ShopBanner: React.FC<ShopBannerProps> = ({
                     <h2 className="text-xs md:text-sm font-semibold tracking-[0.4em] uppercase text-white/90 mb-4 drop-shadow-md">
                         {subtitle}
                     </h2>
-                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-white mb-8 drop-shadow-lg">
+                    <h1 className="text-3xl md:text-6xl lg:text-7xl font-serif text-white mb-8 drop-shadow-lg">
                         {title}
                     </h1>
                     <div className={`w-24 h-1 bg-premium-gold ${align === 'center' ? 'mx-auto' : ''} shadow-lg`} />

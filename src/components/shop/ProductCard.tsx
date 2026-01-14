@@ -21,6 +21,10 @@ export const ProductCard = ({ product }: { product: Product }) => {
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     src={product.image}
                     alt={product.name}
+                    onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.src = "https://placehold.co/600x800/f3f4f6/3d2660?text=Son+Roopam";
+                    }}
                     className="w-full h-full object-cover"
                 />
 
@@ -56,9 +60,9 @@ export const ProductCard = ({ product }: { product: Product }) => {
                 )}
             </div>
 
-            <div className="mt-5 text-center px-2">
-                <h3 className="text-base font-serif mb-1 group-hover:text-premium-purple transition-colors duration-300 tracking-wide">{product.name}</h3>
-                <p className="text-[10px] text-gray-400 uppercase tracking-[0.2em] mb-2">{product.category.replace(/-/g, ' ')}</p>
+            <div className="mt-3 md:mt-5 text-center px-1 md:px-2">
+                <h3 className="text-sm md:text-base font-serif mb-1 group-hover:text-premium-purple transition-colors duration-300 tracking-wide line-clamp-1">{product.name}</h3>
+                <p className="text-[10px] text-gray-400 uppercase tracking-[0.2em] mb-1 md:mb-2 line-clamp-1">{product.category.replace(/-/g, ' ')}</p>
                 <div className="flex items-center justify-center space-x-2">
                     <span className="text-premium-dark font-medium">₹{product.price.toLocaleString()}</span>
                 </div>

@@ -14,9 +14,12 @@ import { CartDrawer } from './components/shop/CartDrawer';
 const About = () => <div className="container" style={{ padding: '4rem 0' }}><h2>About Page (Coming Soon)</h2></div>;
 const Contact = () => <div className="container" style={{ padding: '4rem 0' }}><h2>Contact Page (Coming Soon)</h2></div>;
 
+import { ScrollToTop } from './components/layout/ScrollToTop';
+
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <CartProvider>
         <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
           <Navbar />
